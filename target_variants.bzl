@@ -1,3 +1,5 @@
+load("//build:somc.bzl", "SOMC_VARIANTS")
+
 targets = [
     # keep sorted
     "art",
@@ -81,4 +83,5 @@ def get_all_le_32_variants():
     return [(t, v) for t in le_32_targets for v in le_32_variants]
 
 def get_all_variants():
-    return get_all_la_variants() + get_all_le_variants() + get_all_vm_variants() + get_all_le_32_variants()
+    # + Sony platforms (//build:somc.bzl)
+    return get_all_la_variants() + get_all_le_variants() + get_all_vm_variants() + get_all_le_32_variants() + SOMC_VARIANTS
